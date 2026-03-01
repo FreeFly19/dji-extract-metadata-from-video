@@ -3,6 +3,7 @@ import json
 
 parser = argparse.ArgumentParser()
 parser.add_argument('input', type=str)
+parser.add_argument('output', type=str)
 args = parser.parse_args()
 
 with open(args.input) as f:
@@ -17,5 +18,5 @@ for key, val in data[0].items():
         data_by_document_id.setdefault(doc_id, {})
         data_by_document_id[doc_id][param_name] = val
 
-with open('output.json', 'w') as f:
+with open(args.output, 'w') as f:
     json.dump(data_by_document_id, f, indent=4)

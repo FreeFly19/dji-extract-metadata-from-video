@@ -1,7 +1,7 @@
 FROM perl:5.38
 
 RUN apt-get update && \
-    apt-get install -y git make && \
+    apt-get install -y git make python3 && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt
@@ -11,7 +11,9 @@ RUN git clone https://github.com/exiftool/exiftool.git && \
     make
 
 ENV PATH="/opt/exiftool:${PATH}"
-WORKDIR /data
 
-ADD ./convert_json.py /app/convert_json.py
-ENTRYPOINT ["bash"]
+COPY convert_json.py /app/convert_json.py
+COPY entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+ENTRYPOINT ["/app/entrypoint.sh"]
