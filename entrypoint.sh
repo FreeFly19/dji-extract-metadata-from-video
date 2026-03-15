@@ -10,11 +10,15 @@ fi
 BASENAME="${FILENAME%.*}"
 
 echo "Running exiftool on /input/$FILENAME ..."
-exiftool -json -ee -G3 "/input/$FILENAME" > "/output/${BASENAME}_raw.json"
+exiftool -ee3 -api ExtractEmbedded=1 -api RequestAll=3 -json -a -u -G3  "/input/$FILENAME" > "/output/${BASENAME}_raw.json"
 
 echo "Running convert_json.py ..."
 python3 /app/convert_json.py "/output/${BASENAME}_raw.json" "/output/${BASENAME}_processed.json"
 
+echo "Running extract_location.py ..."
+python3 /app/extract_location.py "/output/${BASENAME}_processed.json" "/output/${BASENAME}_location.csv"
+
 echo "Done. Output files:"
 echo "  /output/${BASENAME}_raw.json"
 echo "  /output/${BASENAME}_processed.json"
+echo "  /output/${BASENAME}_location.csv"

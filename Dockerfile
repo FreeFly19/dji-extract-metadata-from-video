@@ -13,6 +13,7 @@ RUN git clone https://github.com/exiftool/exiftool.git && \
 ENV PATH="/opt/exiftool:${PATH}"
 
 COPY convert_json.py /app/convert_json.py
+COPY extract_location.py /app/extract_location.py
 COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
 
